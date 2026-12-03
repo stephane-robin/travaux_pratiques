@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>TP - Jeu de bataille</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <style>
+        body{
+            background-color:#ffffff;
+            margin:20px 100px 20px 100px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        h1{
+            color:#c94646;
+            text-align:center;
+            margin-top: 50px;
+            margin-bottom: 60px;
+        }
+        h2, .rouge{
+            color:#c94646;
+        }
+        h2{
+            text-align:center;
+            margin: 100px 300px 50px 300px;
+            border-bottom: 2px solid #c94646;
+            padding-bottom: 5px;
+        }
+        h3{
+            color:#c94646;
+            margin-top: 35px;
+        }
+        p, li{
+            font-size:1.2rem;
+            text-align:left;
+        }
+        pre{
+            background-color:#f6f8fa;
+            border:1px solid #dddddd;
+            border-radius:6px;
+            padding:10px;
+            font-size:1rem;
+        }
+        code{
+            background-color:#f6f8fa;
+            padding:1px 4px;
+            border-radius:3px;
+        }
+        pre code{
+            padding:0;
+        }
+        .encadre{
+            border-left:5px solid #c94646;
+            background-color:#fbf0f0;
+            padding:5px 20px;
+            margin:20px 0;
+        }
+        .rappel{
+            border-left:5px solid #d3d3d3;
+            padding:5px 20px;
+            margin:20px 0;
+        }
+        .rappel p, .rappel li{
+            color:#808080;
+        }
+        details{
+            font-size:1.1rem;
+            background-color:#fffbe6;
+            border:1px solid #e6d98c;
+            border-radius:6px;
+            padding:8px 15px;
+            margin:15px 0;
+        }
+        summary{
+            cursor:pointer;
+            font-weight:bold;
+            color:#8a6d00;
+        }
+        table{
+            border-collapse:collapse;
+            margin:15px 0;
+            font-size:1.1rem;
+        }
+        th, td{
+            border:1px solid #999999;
+            padding:6px 14px;
+            text-align:center;
+        }
+        th{
+            background-color:#d3d3d3;
+        }
+        /* bouton de copie dans le presse-papier */
+        pre.copiable{
+            position:relative;
+            padding-right:50px;
+        }
+        .bouton-copie{
+            position:absolute;
+            top:6px;
+            right:6px;
+            font-size:1.1rem;
+            background-color:#f6f8fa;
+            border:1px solid #dddddd;
+            border-radius:8px;
+            padding:2px 4px 0px 4px;
+            cursor:pointer;
+            opacity:0.6;
+        }
+        .bouton-copie:hover{
+            opacity:1;
+            border-color:#c94646;
+        }
+        footer{
+            font-size:1rem;
+            color:#808080;
+            margin:40px 0 40px 0; 
+        }
+        footer p{
+            text-align:center;
+        }
+    </style>
+</head>
+
+<body>
+<h1>Travail pratique - jeu de bataille</h1>
+<p class="rouge"><b>Objectifs :</b></p>
+<ul>
+    <li>construire un jeu de bataille comprenant 52 cartes,</li>
+    <li>apprendre à utiliser les listes,</li>
+    <li>gérer la logique d'un jeu.</li>
+</ul>
+
+<p>On considère un jeu de 52 cartes composé des familles Carreau, Pique, Trèfle, Coeur avec des cartes allant du 2 au 10, puis
+    Valet, Dame, Roi, As.</p>
+
+<p>On va modéliser une carte comme étant un tuple représenté par une valeur allant de 2 à 14 (14 étant un As) et une famille.</p>
+
+<div class="rappel">
+<p>Rappels utiles sur les listes et les tuples</p>
+<ul>
+    <li><code>len(liste)</code> renvoie le nombre d'éléments d'une liste ;</li>
+    <li><code>liste[i]</code> renvoie l'élément d'indice <code>i</code> (le premier élément a l'indice 0) ;</li>
+    <li><code>liste.remove(x)</code> retire de la liste la première occurrence de l'élément <code>x</code> ;</li>
+    <li><code>liste.append(x)</code> ajoute l'élément <code>x</code> à la fin de la liste ;</li>
+    <li>un tuple s'utilise comme une liste pour la lecture : si <code>carte = (12, "coeur")</code>, alors
+        <code>carte[0]</code> vaut <code>12</code> et <code>carte[1]</code> vaut <code>"coeur"</code>.
+        En revanche, un tuple ne peut pas être modifié.</li>
+</ul>
+</div>
+
+<!-- =====================================
+     PARTIE 1
+     =====================================-->
+
+<h2>Partie 1 : le jeu de cartes</h2>
+
+<h3>§1. Construire le jeu</h3>
+
+<p>Commençons par construire un jeu de 52 cartes dans une variable appelée <code>jeu</code>, qui est une liste de tuples :</p>
+<pre><code class="language-python">couleurs = ("trèfle", "carreau", "coeur", "pique")
+valeurs = [i for i in range(2, 15)]
+jeu = [(v, c) for c in couleurs for v in valeurs ]</code></pre>
+
+<div class="encadre">
+<p><b>Questions</b> (à vérifier dans la console) :</p>
+<ul>
+    <li>Que contient la liste <code>valeurs</code> ? Combien a-t-elle d'éléments ?</li>
+    <li>Affichez <code>jeu[0]</code>, <code>jeu[12]</code>, <code>jeu[13]</code> et <code>jeu[-1]</code>. Dans quel ordre les cartes sont-elles rangées ?</li>
+    <li>Vérifiez que le jeu contient bien 52 cartes.</li>
+    <li>Quel est le type de <code>jeu[0]</code> ? Et celui de <code>jeu[0][0]</code> ?</li>
+</ul>
+</div>
+
+<h3>§2. La fonction <code>nom_carte</code></h3>
+
+<p>Construire une fonction <code>nom_carte</code> qui renvoie le nom d'une carte, comme par exemple <i>7 de coeur</i> ou  <i>Roi de pique</i> :</p>
+<pre><code class="language-python">def nom_carte(card:tuple) -> str:
+    """
+    Renvoie le nom d'une carte.
+    @param card(tuple): le tuple represente une carte (valeur, couleur)
+    """</code></pre>
+
+<table>
+    <tr><th>Valeur</th><td>2 à 10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+    <tr><th>Nom</th><td>le nombre</td><td>Valet</td><td>Dame</td><td>Roi</td><td>As</td></tr>
+</table>
+
+<details>
+    <summary>Indice 1</summary>
+    <p>La valeur de la carte est <code>card[0]</code> et sa couleur est <code>card[1]</code>.
+    Il faut traiter à part les valeurs 11, 12, 13 et 14 avec des <code>if</code>.</p>
+</details>
+<details>
+    <summary>Indice 2</summary>
+    <p>Les f-strings permettent de construire facilement une chaîne de caractères à partir de variables :</p>
+<pre><code class="language-python">prenom = "Ada"
+print(f"Bonjour {prenom} !")   # affiche Bonjour Ada !</code></pre>
+</details>
+
+<p>Testez votre fonction : les instructions suivantes ne doivent rien afficher (pas d'erreur).</p>
+<pre><code class="language-python">assert nom_carte((7, "coeur")) == "7 de coeur"
+assert nom_carte((10, "trèfle")) == "10 de trèfle"
+assert nom_carte((11, "carreau")) == "Valet de carreau"
+assert nom_carte((12, "coeur")) == "Dame de coeur"
+assert nom_carte((13, "pique")) == "Roi de pique"
+assert nom_carte((14, "trèfle")) == "As de trèfle"</code></pre>
+
+<h3>§3. La fonction <code>tirer</code></h3>
+
+<p>Construire ensuite une fonction <code>tirer</code> permettant de tirer au hasard une carte du jeu, l'afficher, la retirer
+de la liste <code>jeu</code> puis renvoyer cette carte :</p>
+
+<pre><code class="language-python">def tirer()-> tuple:
+    """
+    Tire une carte au hasard dans jeu puis l'exclut du jeu
+    """</code></pre>
+
+<p>Exemple d'affichage attendu :</p>
+<pre><code class="language-plaintext">La carte tirée est Dame de pique</code></pre>
+
+<details>
+    <summary>Indice 1 : tirer au hasard</summary>
+    <p>Le module <code>random</code> contient une fonction <code>choice</code> qui renvoie un élément
+    au hasard d'une liste. Testez dans la console :</p>
+<pre><code class="language-python">from random import *
+choice([1, 2, 3, 4, 5])</code></pre>
+</details>
+<details>
+    <summary>Indice 2 : retirer la carte</summary>
+    <p>Relisez les rappels sur les listes en début de document : quelle méthode permet de retirer un élément d'une liste ?</p>
+</details>
+<details>
+    <summary>Indice 3 : la variable <code>jeu</code></summary>
+    <p>La liste <code>jeu</code> est définie en dehors de la fonction. Pour indiquer clairement que la fonction
+    utilise et modifie cette variable globale, on écrit au début de la fonction :</p>
+<pre><code class="language-python">global jeu</code></pre>
+</details>
+
+<div class="encadre">
+<p><b>Tests</b> :</p>
+<ul>
+    <li>Appelez <code>tirer()</code> trois fois de suite. Les cartes tirées sont-elles différentes ?</li>
+    <li>Que vaut maintenant <code>len(jeu)</code> ? Est-ce cohérent ?</li>
+    <li>Écrivez une boucle qui tire les cartes une par une jusqu'à ce que le jeu soit vide.</li>
+    <li>Que se passe-t-il si on appelle <code>tirer()</code> alors que <code>jeu</code> est vide ? Notez le nom de l'erreur, nous y reviendrons.</li>
+</ul>
+<p><b>Attention :</b> après ces tests, le jeu est vide ! Pensez à relancer votre programme pour reconstruire le jeu de 52 cartes.</p>
+</div>
+
+<!-- =====================================
+     PARTIE 2
+     =====================================-->
+
+<h2>Partie 2 : les règles du jeu</h2>
+
+<p>Dans notre version simplifiée, deux joueurs s'affrontent. À chaque tour :</p>
+<ul>
+    <li>on tire une carte pour le joueur 1, puis une carte pour le joueur 2 ;</li>
+    <li>la carte de plus grande valeur l'emporte : son joueur gagne autant de points que <b>la somme des valeurs des deux cartes</b> ;</li>
+    <li>en cas d'égalité (même valeur), il y a <b>bataille</b> : personne ne marque, la somme des deux cartes est mise
+        de côté et on rejoue immédiatement un duel. Le gagnant de ce duel remporte en plus les points mis de côté ;</li>
+    <li>la partie s'arrête lorsqu'il n'y a plus de carte dans le jeu. Le joueur qui a le plus de points gagne.</li>
+</ul>
+
+<div class="encadre">
+<p><b>Exemple</b> :</p>
+<ul>
+    <li>Tour 1 : joueur 1 tire <i>Roi de coeur</i> (13), joueur 2 tire <i>5 de pique</i> (5). Le joueur 1 gagne 13 + 5 = 18 points.</li>
+    <li>Tour 2 : joueur 1 tire <i>8 de trèfle</i>, joueur 2 tire <i>8 de carreau</i>. Égalité : on met 16 points de côté.</li>
+    <li>Tour 3 : joueur 1 tire <i>3 de coeur</i>, joueur 2 tire <i>Valet de pique</i> (11). Le joueur 2 gagne 3 + 11 + 16 = 30 points.</li>
+</ul>
+<p><b>Question :</b> quel est le score de chaque joueur après ces trois tours ?</p>
+</div>
+
+<h3>§1. Les variables du jeu</h3>
+
+<p>Pour mémoriser l'état de la partie, on a besoin de trois variables globales, à placer juste après la construction du jeu :</p>
+<ul>
+    <li><code>score1</code> et <code>score2</code> : les scores des deux joueurs ;</li>
+    <li><code>temp</code> : les points mis de côté en cas d'égalité, en attente d'être remportés.</li>
+</ul>
+<p>Déclarez ces trois variables avec leur valeur de départ.</p>
+
+<h3>§2. La fonction <code>duel</code></h3>
+
+<p>Construire une fonction <code>duel</code> qui met en duel deux cartes :</p>
+<pre><code class="language-python">def duel(carte1:tuple, carte2:tuple) -> int:
+    """
+    Mets en duel 2 cartes, renvoie le numero du joueur gagnant et mets
+    a jour le score gagnant. En cas d'egalite, renvoie 0 et stocke la somme des
+    valeurs des cartes dans temp pour le tour suivant.
+    """</code></pre>
+
+<p>La fonction doit également afficher le résultat du duel :</p>
+<pre><code class="language-plaintext">Egalité
+Cartes remportées par le joueur 1
+Cartes remportées par le joueur 2</code></pre>
+
+<details>
+    <summary>Indice 1 : organisation</summary>
+    <p>Il y a trois cas possibles : égalité, victoire du joueur 1, victoire du joueur 2.
+    Commencez par écrire sur papier, pour chacun des trois cas, ce que deviennent <code>score1</code>, <code>score2</code>
+    et <code>temp</code>, et ce que la fonction renvoie.</p>
+</details>
+<details>
+    <summary>Indice 2 : les variables globales</summary>
+    <p>La fonction modifie <code>score1</code>, <code>score2</code> et <code>temp</code> : il faut donc les déclarer avec
+    le mot-clé <code>global</code> au début de la fonction. Que se passe-t-il si on l'oublie ? Essayez !</p>
+</details>
+<details>
+    <summary>Indice 3 : ne pas oublier <code>temp</code></summary>
+    <p>Lorsqu'un joueur remporte un duel, il gagne aussi les points stockés dans <code>temp</code>.
+    Une fois ces points remportés, que doit valoir <code>temp</code> ?</p>
+</details>
+
+<p>Testez votre fonction en reprenant l'exemple de la partie 2 (remettez les scores et <code>temp</code> à 0 avant) :</p>
+<pre><code class="language-python">assert duel((13, "coeur"), (5, "pique")) == 1
+assert score1 == 18 and score2 == 0 and temp == 0
+assert duel((8, "trèfle"), (8, "carreau")) == 0
+assert temp == 16
+assert duel((3, "coeur"), (11, "pique")) == 2
+assert score1 == 18 and score2 == 30 and temp == 0</code></pre>
+
+<!-- =====================================
+     PARTIE 3
+     =====================================-->
+
+<h2>Partie 3 : jouer une partie</h2>
+
+<h3>§1. La fonction <code>jouer</code></h3>
+
+<p>Il reste à écrire la fonction principale, qui enchaîne les duels jusqu'à ce que toutes les cartes aient été jouées,
+puis affiche les scores et le vainqueur :</p>
+<pre><code class="language-python">def jouer():
+    """
+    Permets de lancer les duels et de jouer jusqu'a ce que
+    toutes les cartes soient jouees.
+    """</code></pre>
+
+<p>Exemple d'affichage attendu (début et fin de partie) :</p>
+<pre><code class="language-plaintext">===============
+JEU DE BATAILLE
+===============
+La carte tirée est 9 de coeur
+La carte tirée est Roi de trèfle
+Cartes remportées par le joueur 2
+
+La carte tirée est 4 de pique
+La carte tirée est 4 de carreau
+Egalité
+
+La carte tirée est As de pique
+La carte tirée est 2 de coeur
+Cartes remportées par le joueur 1
+
+...
+
+Joueur 1 : 200
+Joueur 2 : 216
+Bravo joueur 2 !!!</code></pre>
+
+<div class="encadre">
+<p><b>Avant de coder</b>, répondez aux questions suivantes :</p>
+<ul>
+    <li>Quelle condition doit-on tester pour savoir s'il reste des cartes dans le jeu ? Quel type de boucle utiliser ?</li>
+    <li>Combien de duels au minimum se jouent dans une partie ? Combien de cartes sont tirées à chaque duel ?</li>
+    <li>La fonction <code>duel</code> renvoie 0 en cas d'égalité. Comment utiliser cette valeur pour relancer immédiatement un duel ?</li>
+    <li>Une fois la boucle terminée, comment déterminer et afficher le vainqueur (sans oublier le cas d'égalité des scores) ?</li>
+</ul>
+</div>
+
+<details>
+    <summary>Indice 1 : structure de la boucle</summary>
+<pre><code class="language-plaintext">tant que le jeu n'est pas vide :
+    tirer une carte pour chaque joueur
+    lancer le duel
+    tant que le résultat du duel est une égalité :
+        tirer une carte pour chaque joueur
+        relancer le duel
+    afficher une ligne vide</code></pre>
+</details>
+<details>
+    <summary>Indice 2 : ralentir l'affichage</summary>
+    <p>La partie défile très vite. Le module <code>time</code> contient une fonction <code>sleep</code>
+    qui met le programme en pause pendant un nombre de secondes donné :</p>
+<pre><code class="language-python">from time import *
+sleep(1)   # pause d'une seconde</code></pre>
+</details>
+
+<p>Terminez votre programme en appelant la fonction <code>jouer()</code>, puis lancez plusieurs parties.</p>
+
+<h3>§2. Vérifications</h3>
+
+<div class="encadre">
+<ul>
+    <li>À la fin d'une partie sans égalité « non résolue », que doit valoir <code>score1 + score2</code> ?
+        Calculez cette valeur (vous pouvez utiliser la liste <code>jeu</code> avant la partie et la fonction <code>sum</code>)
+        et vérifiez-la sur plusieurs parties.</li>
+    <li>Imaginez que les deux <b>dernières</b> cartes du jeu soient de même valeur. Que se passe-t-il ?
+        Faites le lien avec l'erreur rencontrée à la question 4 de la partie 1.3.</li>
+    <li>Proposez une modification de la fonction <code>jouer</code> pour corriger ce problème.
+        Que deviennent alors les points restés dans <code>temp</code> ?</li>
+</ul>
+</div>
+
+
+<h3>§3. Pour aller plus loin</h3>
+
+<ul>
+    <li>Ajoutez un compteur du nombre de batailles (égalités) survenues pendant la partie et affichez-le à la fin.</li>
+    <li>Remplacez <code>choice</code> par une autre approche : mélangez le jeu une fois au début avec la fonction
+        <code>shuffle</code> du module <code>random</code>, puis tirez toujours la dernière carte avec <code>jeu.pop()</code>.
+        Comparez avec la version précédente.</li>
+</ul>
+
+<!-- =====================================
+     PARTIE 4
+     =====================================-->
+
+<h2>Partie 4 : une interface graphique</h2>
+
+<p>Maintenant que la structure logique de ton projet est construite et fonctionnelle, demande à une IA de ton choix d'intégrer 
+    ton code dans une interface graphique en utilisant la bibliothèque <code>pygame</code>. Attention, cette bibliothèque 
+    nécessite souvent une installation directement à la console avec la commande <code>pip3 install pygame</code>
+</p>
+
+<p>Voici un exemple de programme possible :</p>
+
+<details>
+<summary>Voir une solution</summary>
+<pre><code class="language-python">import math
+from random import shuffle
+import pygame
+
+# ==========================================
+# INITIALISATION PYGAME
+# ==========================================
+
+pygame.init()
+LARGEUR = 1000
+HAUTEUR = 800
+ecran = pygame.display.set_mode((LARGEUR, HAUTEUR))
+pygame.display.set_caption("Jeu de bataille")
+horloge = pygame.time.Clock()
+police = pygame.font.SysFont("arial", 25)
+petite_police = pygame.font.SysFont("arial", 18)
+grande_police = pygame.font.SysFont("arial", 36)
+police_carte = pygame.font.SysFont("arial", 45, bold=True)
+VERT = (109, 205, 133)
+VERT_FONCE = (62, 97, 33)
+BLANC = (255, 255, 255)
+NOIR = (30, 30, 30)
+ROUGE = (250, 140, 123)
+OR = (240, 190, 70)
+GRIS_FONCE = (110, 110, 110)
+COULEURS = ("trèfle", "carreau", "coeur", "pique")
+VALEURS = list(range(2, 15))
+FIGURES = {
+    11: ("Valet", "V"),
+    12: ("Dame", "D"),
+    13: ("Roi", "R"),
+    14: ("As", "A"),
+}
+SYMBOLES = {
+    "coeur": "♥",
+    "carreau": "♦",
+    "trèfle": "♣",
+    "pique": "♠",
+}
+
+# ==========================================
+# VARIABLES DU JEU
+# ==========================================
+
+jeu = []
+score1 = 0
+score2 = 0
+temp = 0
+carte1 = None
+carte2 = None
+message = "Bienvenue dans le jeu de bataille !"
+partie_terminee = False
+animation_active = False
+animation_debut = 0
+animation_duree = 600
+vainqueur = 0
+effet_debut = 0
+effet_duree = 1500
+
+# ==========================================
+# FONCTIONS DU JEU
+# ==========================================
+
+def libelle_valeur(valeur, court=False):
+    """Renvoie l'affichage d'une valeur de carte (complet ou abrégé)."""
+    if valeur in FIGURES:
+        complet, abrege = FIGURES[valeur]
+        return abrege if court else complet
+    return str(valeur)
+
+def nom_carte(carte):
+    """Renvoie le nom complet d'une carte."""
+    valeur, couleur = carte
+    return f"{libelle_valeur(valeur, court=False)} de {couleur}"
+
+def partager_points_attente():
+    """Répartit équitablement les points en attente entre les deux joueurs."""
+    global score1, score2, temp
+    if temp > 0:
+        score1 += temp // 2
+        score2 += temp // 2
+        temp = 0
+
+def nouvelle_partie():
+    """Initialise une nouvelle partie."""
+    global jeu, score1, score2, temp
+    global carte1, carte2, message
+    global partie_terminee
+    global animation_active, vainqueur
+    global animation_debut, effet_debut
+
+    jeu = [(v, c) for c in COULEURS for v in VALEURS]
+    shuffle(jeu)
+    score1 = 0
+    score2 = 0
+    temp = 0
+    carte1 = None
+    carte2 = None
+    message = "Que le meilleur gagne !"
+    partie_terminee = False
+    animation_active = False
+    vainqueur = 0
+    animation_debut = 0
+    effet_debut = 0
+
+def tirer():
+    """Tire une carte et la retire du jeu."""
+    return jeu.pop()
+
+def duel():
+    """Tire deux cartes et détermine le vainqueur."""
+    global carte1, carte2
+    global score1, score2, temp
+    global message, partie_terminee
+    global animation_active, animation_debut
+    global vainqueur, effet_debut
+
+    if len(jeu) < 2:
+        partager_points_attente()
+        partie_terminee = True
+        message = "Fin de partie !"
+        return
+    carte1 = tirer()
+    carte2 = tirer()
+    points = carte1[0] + carte2[0]
+    vainqueur = 0
+    if carte1[0] == carte2[0]:
+        temp += points
+        message = "Bataille ! Les points sont en attente."
+        if len(jeu) == 0:
+            partager_points_attente()
+            partie_terminee = True
+            message = "Égalité finale : les points sont partagés !"
+    elif carte1[0] > carte2[0]:
+        score1 += points + temp
+        temp = 0
+        vainqueur = 1
+        message = "Le joueur 1 remporte le duel !"
+    else:
+        score2 += points + temp
+        temp = 0
+        vainqueur = 2
+        message = "Le joueur 2 remporte le duel !"
+    if len(jeu) == 0:
+        partie_terminee = True
+    animation_active = True
+    animation_debut = pygame.time.get_ticks()
+    effet_debut = animation_debut + animation_duree
+
+# ==========================================
+# FONCTIONS GRAPHIQUES
+# ==========================================
+
+def afficher_texte(texte, x, y, fonte, couleur=BLANC, centre=False):
+    image = fonte.render(texte, True, couleur)
+    rect = image.get_rect(center=(x, y)) if centre else image.get_rect(topleft=(x, y))
+    ecran.blit(image, rect)
+
+def dessiner_bouton(texte, rectangle, couleur, actif=True):
+    couleur_fond = couleur if actif else GRIS_FONCE
+    pygame.draw.rect(ecran, couleur_fond, rectangle, border_radius=12)
+    pygame.draw.rect(ecran, BLANC, rectangle, 2, border_radius=12)
+    image = police.render(texte, True, BLANC if actif else (220, 220, 220))
+    position = image.get_rect(center=rectangle.center)
+    ecran.blit(image, position)
+
+def dessiner_carte(carte, x, y, largeur=135, face=True):
+    """Dessine une carte sur une surface puis l'affiche."""
+    hauteur = 185
+    if largeur < 2:
+        return
+    surface = pygame.Surface((135, hauteur))
+    surface.fill(BLANC)
+    pygame.draw.rect(surface, BLANC, (0, 0, 135, hauteur), 3, border_radius=12)
+    if face and carte is not None:
+        valeur, couleur = carte
+        couleur_texte = ROUGE if couleur in ("coeur", "carreau") else NOIR
+        nom = libelle_valeur(valeur, court=True)
+        image = police_carte.render(nom, True, couleur_texte)
+        surface.blit(image, (12, 10))
+        symbole = SYMBOLES[couleur]
+        image = grande_police.render(symbole, True, couleur_texte)
+        surface.blit(image, (42, 65))
+        image = petite_police.render(couleur.upper(), True, couleur_texte)
+        surface.blit(image, (15, 145))
+    else:
+        surface.fill(VERT_FONCE)
+        pygame.draw.rect(surface, OR, (5, 5, 125, 175), 3, border_radius=10)
+        image = grande_police.render("?", True, OR)
+        position = image.get_rect(center=(67, 92))
+        surface.blit(image, position)
+    surface_reduite = pygame.transform.smoothscale(surface, (largeur, hauteur))
+    position_x = x + (135 - largeur) // 2
+    ecran.blit(surface_reduite, (position_x, y))
+
+def afficher_carte_animee(carte, x, y, maintenant):
+    """Anime le retournement d'une carte par variation de largeur."""
+    progression = min(1.0, (maintenant - animation_debut) / animation_duree)
+    if progression < 0.5:
+        largeur = int(135 * (1 - progression * 2))
+        face = False
+    else:
+        largeur = int(135 * (progression - 0.5) * 2)
+        face = True
+    dessiner_carte(carte, x, y, largeur, face)
+
+def dessiner_effet_victoire(x, y, maintenant):
+    """Dessine un contour animé autour de la carte gagnante."""
+    temps = maintenant - effet_debut
+    if temps < 0 or temps > effet_duree:
+        return
+    epaisseur = 3 + int(2 * abs(math.sin(temps / 180)))
+    pygame.draw.rect(ecran, ROUGE, (x - 8, y - 8, 151, 201), epaisseur, border_radius=16)
+
+def afficher_interface():
+    ecran.fill(VERT)
+    maintenant = pygame.time.get_ticks()
+    afficher_texte("JEU DE BATAILLE", LARGEUR // 2, 38, grande_police, NOIR, centre=True)
+    pygame.draw.rect(ecran, VERT_FONCE, (60, 90, 380, 85), border_radius=12)
+    pygame.draw.rect(ecran, VERT_FONCE, (560, 90, 380, 85), border_radius=12)
+    afficher_texte("Joueur 1", 250, 112, police, centre=True)
+    afficher_texte(f"{score1} points", 250, 148, grande_police, BLANC, centre=True)
+    afficher_texte("Joueur 2", 750, 112, police, centre=True)
+    afficher_texte(f"{score2} points", 750, 148, grande_police, BLANC, centre=True)
+    afficher_texte("Joueur 1", 327, 235, police, centre=True)
+    afficher_texte("Joueur 2", 667, 235, police, centre=True)
+    if animation_active:
+        afficher_carte_animee(carte1, 260, 270, maintenant)
+        afficher_carte_animee(carte2, 600, 270, maintenant)
+    else:
+        dessiner_carte(carte1, 260, 270)
+        dessiner_carte(carte2, 600, 270)
+    if vainqueur == 1:
+        dessiner_effet_victoire(260, 270, maintenant)
+    elif vainqueur == 2:
+        dessiner_effet_victoire(600, 270, maintenant)
+    afficher_texte(f"Points en attente : {temp}", LARGEUR // 2, 502, police, NOIR, centre=True)
+    afficher_texte(f"Cartes restantes : {len(jeu)}", LARGEUR // 2, 535, petite_police, centre=True)
+    afficher_texte(message, LARGEUR // 2, 572, police, NOIR, centre=True)
+    peut_jouer = not partie_terminee and not animation_active
+    dessiner_bouton("Jouer un duel", bouton_jouer, (109, 205, 133), actif=peut_jouer)
+    dessiner_bouton("Recommencer", bouton_recommencer, (250, 140, 123), actif=True)
+    if partie_terminee:
+        if score1 > score2:
+            resultat = "Victoire du joueur 1 !!!"
+        elif score2 > score1:
+            resultat = "Victoire du joueur 2 !!!"
+        else:
+            resultat = "Match nul !"
+        afficher_texte(resultat, LARGEUR // 2, 720, grande_police, NOIR, centre=True)
+    pygame.display.flip()
+
+# ==========================================
+# BOUTONS
+# ==========================================
+
+bouton_jouer = pygame.Rect(200, 620, 250, 50)
+bouton_recommencer = pygame.Rect(550, 620, 250, 50)
+
+# ==========================================
+# PROGRAMME PRINCIPAL
+# ==========================================
+
+nouvelle_partie()
+continuer = True
+while continuer:
+    maintenant = pygame.time.get_ticks()
+    if animation_active and maintenant - animation_debut >= animation_duree:
+        animation_active = False
+    for evenement in pygame.event.get():
+        if evenement.type == pygame.QUIT:
+            continuer = False
+        if evenement.type == pygame.MOUSEBUTTONDOWN:
+            if bouton_jouer.collidepoint(evenement.pos):
+                if not partie_terminee and not animation_active:
+                    duel()
+            if bouton_recommencer.collidepoint(evenement.pos):
+                nouvelle_partie()
+    afficher_interface()
+    horloge.tick(60)
+
+pygame.quit()</code></pre>
+</details>
+
+<footer>
+    <p>S. Robin - projet de 1ère NSI</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+    if (window.hljs) { hljs.highlightAll(); }
+
+    // Ajoute un bouton de copie dans chaque bloc de code Python
+    function copierTexte(texte) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(texte);
+        }
+        // solution de secours (fichier ouvert en local, navigateur ancien...)
+        return new Promise(function (resolve, reject) {
+            var zone = document.createElement("textarea");
+            zone.value = texte;
+            zone.style.position = "fixed";
+            zone.style.opacity = "0";
+            document.body.appendChild(zone);
+            zone.select();
+            try {
+                document.execCommand("copy") ? resolve() : reject();
+            } catch (e) {
+                reject(e);
+            }
+            document.body.removeChild(zone);
+        });
+    }
+
+    document.querySelectorAll("pre > code.language-python").forEach(function (code) {
+        var pre = code.parentElement;
+        pre.classList.add("copiable");
+        var bouton = document.createElement("button");
+        bouton.className = "bouton-copie";
+        bouton.type = "button";
+        bouton.title = "Copier le code";
+        bouton.textContent = "⧉";
+        bouton.addEventListener("click", function () {
+            copierTexte(code.textContent).then(function () {
+                bouton.textContent = "✓";
+                bouton.title = "Code copié !";
+            }).catch(function () {
+                bouton.textContent = "❌";
+                bouton.title = "Copie impossible";
+            }).finally(function () {
+                setTimeout(function () {
+                    bouton.textContent = "⧉";
+                    bouton.title = "Copier le code";
+                }, 1500);
+            });
+        });
+        pre.appendChild(bouton);
+    });
+</script>
+</body>
+</html>
