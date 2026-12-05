@@ -1,4 +1,6 @@
-# CONSIGNES DE TRAVAIL
+# TRAVAUX PRATIQUES
+
+## Consignes de travail
 
 - Télécharge le fichier souhaité. 
 - Ouvre ce fichier avec un navigateur pour lire les consignes à suivre.
@@ -7,7 +9,7 @@
 
 Bon travail
 
-# PRESENTATION DES DIFFERENTS TRAVAUX PRATIQUES
+## Présentation des différents travaux pratiques
 
 - ***banque.html*** est une page HTML à modifier pour apprendre à construire un formulaire HTML/CSS/JS.
 - ***pendu.html*** est un ensemble d'explications et de consignes permettant de construire un jeu de pendu. Une solution possible est proposée dans le dossier **Solutions** sous le fichier ***pendu.py***
