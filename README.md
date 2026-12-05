@@ -11,17 +11,17 @@ Bon travail
 
 ## Présentation des différents travaux pratiques
 
-- ***banque.html*** est une page HTML à modifier pour apprendre à construire un formulaire HTML/CSS/JS.
+- *banque.html* est une page HTML à modifier pour apprendre à construire un formulaire HTML/CSS/JS.
 
-Objectifs : apprendre à gérer l'envoi d'un formulaire.
+Objectifs : apprendre à gérer l'envoi d'un formulaire.  
 Prérequis : connaissances de base en HTML / CSS et gestion du DOM avec JavaScript.
 
-- ***pendu.html*** est un ensemble d'explications et de consignes permettant de construire un jeu de pendu. Une solution possible est proposée dans le dossier **Solutions** sous le fichier ***pendu.py***
+- *pendu.html* est un ensemble d'explications et de consignes permettant de construire un jeu de pendu. Une solution possible est proposée dans le dossier **Solutions** sous le fichier *pendu.py*
 
-Objectifs : apprendre à utiliser les chaînes de caractères, les listes, découvrir la bibliothèque turtle.
+Objectifs : apprendre à utiliser les chaînes de caractères, les listes, découvrir la bibliothèque turtle.  
 Prérequis : fonctions, conditions, boucles, chaînes de caractères, listes.
 
-- ***bataile.html*** est un ensemble d'explications et de consignes permettant de construire un jeu de cartes de bataille. Une solution possible est proposée dans le dossier **Solutions** sous le fichier ***bataille.py***
+- *bataile.html* est un ensemble d'explications et de consignes permettant de construire un jeu de cartes de bataille. Une solution possible est proposée dans le dossier **Solutions** sous le fichier *bataille.py*
 
-Objectifs ; apprendre à utiliser les listes, découvrir la bibliothèque time et la bibliothèque pygame.
+Objectifs ; apprendre à utiliser les listes, découvrir la bibliothèque time et la bibliothèque pygame.  
 Prérequis : fonctions, conditions, boucles, chaînes de caractères, listes.
