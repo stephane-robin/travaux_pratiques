@@ -164,8 +164,8 @@ jeu = [(v, c) for c in couleurs for v in valeurs ]</code></pre>
 <p><b>Questions</b> (à vérifier dans la console) :</p>
 <ul>
     <li>Que contient la liste <code>valeurs</code> ? Combien a-t-elle d'éléments ?</li>
-    <li>Affichez <code>jeu[0]</code>, <code>jeu[12]</code>, <code>jeu[13]</code> et <code>jeu[-1]</code>. Dans quel ordre les cartes sont-elles rangées ?</li>
-    <li>Vérifiez que le jeu contient bien 52 cartes.</li>
+    <li>Affiche <code>jeu[0]</code>, <code>jeu[12]</code>, <code>jeu[13]</code> et <code>jeu[-1]</code>. Dans quel ordre les cartes sont-elles rangées ?</li>
+    <li>Vérifie que le jeu contient bien 52 cartes.</li>
     <li>Quel est le type de <code>jeu[0]</code> ? Et celui de <code>jeu[0][0]</code> ?</li>
 </ul>
 </div>
@@ -196,7 +196,7 @@ jeu = [(v, c) for c in couleurs for v in valeurs ]</code></pre>
 print(f"Bonjour {prenom} !")   # affiche Bonjour Ada !</code></pre>
 </details>
 
-<p>Testez votre fonction : les instructions suivantes ne doivent rien afficher (pas d'erreur).</p>
+<p>Teste ta fonction : les instructions suivantes ne doivent rien afficher (pas d'erreur).</p>
 <pre><code class="language-python">assert nom_carte((7, "coeur")) == "7 de coeur"
 assert nom_carte((10, "trèfle")) == "10 de trèfle"
 assert nom_carte((11, "carreau")) == "Valet de carreau"
@@ -220,13 +220,13 @@ de la liste <code>jeu</code> puis renvoyer cette carte :</p>
 <details>
     <summary>Indice 1 : tirer au hasard</summary>
     <p>Le module <code>random</code> contient une fonction <code>choice</code> qui renvoie un élément
-    au hasard d'une liste. Testez dans la console :</p>
+    au hasard d'une liste. Teste dans la console :</p>
 <pre><code class="language-python">from random import *
 choice([1, 2, 3, 4, 5])</code></pre>
 </details>
 <details>
     <summary>Indice 2 : retirer la carte</summary>
-    <p>Relisez les rappels sur les listes en début de document : quelle méthode permet de retirer un élément d'une liste ?</p>
+    <p>Relis les rappels sur les listes en début de document : quelle méthode permet de retirer un élément d'une liste ?</p>
 </details>
 <details>
     <summary>Indice 3 : la variable <code>jeu</code></summary>
@@ -238,12 +238,12 @@ choice([1, 2, 3, 4, 5])</code></pre>
 <div class="encadre">
 <p><b>Tests</b> :</p>
 <ul>
-    <li>Appelez <code>tirer()</code> trois fois de suite. Les cartes tirées sont-elles différentes ?</li>
+    <li>Appelle <code>tirer()</code> trois fois de suite. Les cartes tirées sont-elles différentes ?</li>
     <li>Que vaut maintenant <code>len(jeu)</code> ? Est-ce cohérent ?</li>
-    <li>Écrivez une boucle qui tire les cartes une par une jusqu'à ce que le jeu soit vide.</li>
-    <li>Que se passe-t-il si on appelle <code>tirer()</code> alors que <code>jeu</code> est vide ? Notez le nom de l'erreur, nous y reviendrons.</li>
+    <li>Écris une boucle qui tire les cartes une par une jusqu'à ce que le jeu soit vide.</li>
+    <li>Que se passe-t-il si on appelle <code>tirer()</code> alors que <code>jeu</code> est vide ? Note le nom de l'erreur, nous y reviendrons.</li>
 </ul>
-<p><b>Attention :</b> après ces tests, le jeu est vide ! Pensez à relancer votre programme pour reconstruire le jeu de 52 cartes.</p>
+<p><b>Attention :</b> après ces tests, le jeu est vide ! Pense à relancer ton programme pour reconstruire le jeu de 52 cartes.</p>
 </div>
 
 <!-- =====================================
@@ -278,7 +278,7 @@ choice([1, 2, 3, 4, 5])</code></pre>
     <li><code>score1</code> et <code>score2</code> : les scores des deux joueurs ;</li>
     <li><code>temp</code> : les points mis de côté en cas d'égalité, en attente d'être remportés.</li>
 </ul>
-<p>Déclarez ces trois variables avec leur valeur de départ.</p>
+<p>Déclare ces trois variables avec leur valeur de départ.</p>
 
 <h3>§2. La fonction <code>duel</code></h3>
 
@@ -298,13 +298,13 @@ Cartes remportées par le joueur 2</code></pre>
 <details>
     <summary>Indice 1 : organisation</summary>
     <p>Il y a trois cas possibles : égalité, victoire du joueur 1, victoire du joueur 2.
-    Commencez par écrire sur papier, pour chacun des trois cas, ce que deviennent <code>score1</code>, <code>score2</code>
+    Commence par écrire sur papier, pour chacun des trois cas, ce que deviennent <code>score1</code>, <code>score2</code>
     et <code>temp</code>, et ce que la fonction renvoie.</p>
 </details>
 <details>
     <summary>Indice 2 : les variables globales</summary>
     <p>La fonction modifie <code>score1</code>, <code>score2</code> et <code>temp</code> : il faut donc les déclarer avec
-    le mot-clé <code>global</code> au début de la fonction. Que se passe-t-il si on l'oublie ? Essayez !</p>
+    le mot-clé <code>global</code> au début de la fonction. Que se passe-t-il si on l'oublie ? Essaie !</p>
 </details>
 <details>
     <summary>Indice 3 : ne pas oublier <code>temp</code></summary>
@@ -312,7 +312,7 @@ Cartes remportées par le joueur 2</code></pre>
     Une fois ces points remportés, que doit valoir <code>temp</code> ?</p>
 </details>
 
-<p>Testez votre fonction en reprenant l'exemple de la partie 2 (remettez les scores et <code>temp</code> à 0 avant) :</p>
+<p>Teste ta fonction en reprenant l'exemple de la partie 2 (remets les scores et <code>temp</code> à 0 avant) :</p>
 <pre><code class="language-python">assert duel((13, "coeur"), (5, "pique")) == 1
 assert score1 == 18 and score2 == 0 and temp == 0
 assert duel((8, "trèfle"), (8, "carreau")) == 0
@@ -359,7 +359,7 @@ Joueur 2 : 216
 Bravo joueur 2 !!!</code></pre>
 
 <div class="encadre">
-<p><b>Avant de coder</b>, répondez aux questions suivantes :</p>
+<p><b>Avant de coder</b>, réponds aux questions suivantes :</p>
 <ul>
     <li>Quelle condition doit-on tester pour savoir s'il reste des cartes dans le jeu ? Quel type de boucle utiliser ?</li>
     <li>Combien de duels au minimum se jouent dans une partie ? Combien de cartes sont tirées à chaque duel ?</li>
@@ -386,18 +386,18 @@ Bravo joueur 2 !!!</code></pre>
 sleep(1)   # pause d'une seconde</code></pre>
 </details>
 
-<p>Terminez votre programme en appelant la fonction <code>jouer()</code>, puis lancez plusieurs parties.</p>
+<p>Termine ton programme en appelant la fonction <code>jouer()</code>, puis lance plusieurs parties.</p>
 
 <h3>§2. Vérifications</h3>
 
 <div class="encadre">
 <ul>
     <li>À la fin d'une partie sans égalité « non résolue », que doit valoir <code>score1 + score2</code> ?
-        Calculez cette valeur (vous pouvez utiliser la liste <code>jeu</code> avant la partie et la fonction <code>sum</code>)
-        et vérifiez-la sur plusieurs parties.</li>
-    <li>Imaginez que les deux <b>dernières</b> cartes du jeu soient de même valeur. Que se passe-t-il ?
+        Calcule cette valeur (tu peux utiliser la liste <code>jeu</code> avant la partie et la fonction <code>sum</code>)
+        et vérifie-la sur plusieurs parties.</li>
+    <li>Imagine que les deux <b>dernières</b> cartes du jeu soient de même valeur. Que se passe-t-il ?
         Faites le lien avec l'erreur rencontrée à la question 4 de la partie 1.3.</li>
-    <li>Proposez une modification de la fonction <code>jouer</code> pour corriger ce problème.
+    <li>Propose une modification de la fonction <code>jouer</code> pour corriger ce problème.
         Que deviennent alors les points restés dans <code>temp</code> ?</li>
 </ul>
 </div>
@@ -406,10 +406,10 @@ sleep(1)   # pause d'une seconde</code></pre>
 <h3>§3. Pour aller plus loin</h3>
 
 <ul>
-    <li>Ajoutez un compteur du nombre de batailles (égalités) survenues pendant la partie et affichez-le à la fin.</li>
-    <li>Remplacez <code>choice</code> par une autre approche : mélangez le jeu une fois au début avec la fonction
-        <code>shuffle</code> du module <code>random</code>, puis tirez toujours la dernière carte avec <code>jeu.pop()</code>.
-        Comparez avec la version précédente.</li>
+    <li>Ajoute un compteur du nombre de batailles (égalités) survenues pendant la partie et affiche-le à la fin.</li>
+    <li>Remplace <code>choice</code> par une autre approche : mélange le jeu une fois au début avec la fonction
+        <code>shuffle</code> du module <code>random</code>, puis tire toujours la dernière carte avec <code>jeu.pop()</code>.
+        Compare avec la version précédente.</li>
 </ul>
 
 <!-- =====================================

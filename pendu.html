@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>jeu du pendu</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <style>
+        body{
+            background-color:#ffffff;
+            margin:20px 100px 20px 100px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        h1{
+            color:#c94646;
+            text-align:center;
+            margin-top: 50px;
+            margin-bottom: 60px;
+        }
+        h2, .rouge{
+            color:#c94646;
+        }
+        h2{
+            text-align:center;
+            margin: 100px 300px 50px 300px;
+            border-bottom: 2px solid #c94646;
+            padding-bottom: 5px;
+        }
+        h3{
+            color:#c94646;
+            margin-top: 35px;
+        }
+        p, li{
+            font-size:1.2rem;
+            text-align:left;
+        }
+        pre{
+            background-color:#f6f8fa;
+            border:1px solid #dddddd;
+            border-radius:6px;
+            padding:10px;
+            font-size:1rem;
+        }
+        code{
+            background-color:#f6f8fa;
+            padding:1px 4px;
+            border-radius:3px;
+        }
+        pre code{
+            padding:0;
+        }
+        .encadre{
+            border-left:5px solid #c94646;
+            background-color:#fbf0f0;
+            padding:5px 20px;
+            margin:20px 0;
+        }
+        .rappel{
+            border-left:5px solid #d3d3d3;
+            padding:5px 20px;
+            margin:20px 0;
+        }
+        .rappel p, .rappel li{
+            color:#808080;
+        }
+        details{
+            font-size:1.1rem;
+            background-color:#fffbe6;
+            border:1px solid #e6d98c;
+            border-radius:6px;
+            padding:8px 15px;
+            margin:15px 0;
+        }
+        summary{
+            cursor:pointer;
+            font-weight:bold;
+            color:#8a6d00;
+        }
+        table{
+            border-collapse:collapse;
+            margin:15px 0;
+            font-size:1.1rem;
+        }
+        th, td{
+            border:1px solid #999999;
+            padding:6px 14px;
+            text-align:center;
+        }
+        th{
+            background-color:#d3d3d3;
+        }
+        /* bouton de copie dans le presse-papier */
+        pre.copiable{
+            position:relative;
+            padding-right:50px;
+        }
+        .bouton-copie{
+            position:absolute;
+            top:6px;
+            right:6px;
+            font-size:1.1rem;
+            background-color:#f6f8fa;
+            border:1px solid #dddddd;
+            border-radius:8px;
+            padding:2px 4px 0px 4px;
+            cursor:pointer;
+            opacity:0.6;
+        }
+        .bouton-copie:hover{
+            opacity:1;
+            border-color:#c94646;
+        }
+        footer{
+            font-size:1rem;
+            color:#808080;
+            margin:40px 0 40px 0; 
+        }
+        footer p{
+            text-align:center;
+        }
+    </style>
+</head>
+
+<body>
+<h1>Travail pratique - jeu du pendu</h1>
+<p class="rouge"><b>Objectifs :</b></p>
+<ul>
+    <li>programmer un jeu du pendu jouable dans la console,</li>
+    <li>manipuler les chaînes de caractères et les listes,</li>
+    <li>écrire des boucles <code>while</code> avec des conditions composées,</li>
+    <li>dessiner avec le module <code>turtle</code>.</li>
+</ul>
+
+<p>Dans le jeu du pendu, un joueur doit deviner un mot secret en proposant des lettres une par une.
+    Si la lettre est dans le mot, elle apparaît à toutes les places qu'elle occupe. Sinon, le joueur commet une
+    erreur et le dessin du pendu avance d'une étape. Le joueur a droit à 9 erreurs : à la 9<sup>e</sup>, le pendu
+    est complet et la partie est perdue.</p>
+
+<p>On va modéliser :</p>
+<ul>
+    <li>le mot secret par une chaîne de caractères, par exemple <code>"ananas"</code> ;</li>
+    <li>le mot en cours de recherche par une chaîne de même longueur où les lettres non trouvées sont remplacées
+        par des tirets, par exemple <code>"a-a-a-"</code> ;</li>
+    <li>les lettres déjà proposées par une liste, par exemple <code>["a", "e"]</code>.</li>
+</ul>
+
+<div class="rappel">
+<p>Rappels utiles sur les chaînes de caractères</p>
+<ul>
+    <li><code>len(chaine)</code> renvoie le nombre de caractères d'une chaîne ;</li>
+    <li><code>chaine[i]</code> renvoie le caractère d'indice <code>i</code> (le premier caractère a l'indice 0) ;</li>
+    <li><code>x in chaine</code> vaut <code>True</code> si <code>x</code> se trouve dans la chaîne, <code>False</code> sinon
+        (cela marche aussi avec une liste) ;</li>
+    <li><code>"-" * 3</code> vaut <code>"---"</code> ;</li>
+    <li>comme un tuple, une chaîne <b>ne peut pas être modifiée</b>. Pour la modifier, on la transforme en liste,
+        on modifie la liste, puis on reconstruit une chaîne :
+        <code>list("abc")</code> vaut <code>["a", "b", "c"]</code> et <code>"".join(["a", "b", "c"])</code> vaut <code>"abc"</code> ;</li>
+    <li><code>chr(97)</code> renvoie le caractère de code 97, c'est-à-dire <code>"a"</code>, et <code>ord("a")</code> renvoie 97.</li>
+</ul>
+</div>
+
+<!-- =====================================
+     PARTIE 1
+     =====================================-->
+
+<h2>Partie 1 : les données du jeu</h2>
+
+<h3>§1. Les variables de la partie</h3>
+
+<p>Commençons par déclarer les variables qui décrivent l'état d'une partie :</p>
+<pre><code class="language-python">mot_choisi = "ananas"
+mot_actuel = "-" * len(mot_choisi)
+lettres_jouees = []
+nb_erreurs = 9</code></pre>
+
+<div class="encadre">
+<p><b>Questions</b> (à vérifier dans la console) :</p>
+<ul>
+    <li>Que contient <code>mot_actuel</code> ? Combien de caractères a-t-il ?</li>
+    <li>Affiche <code>mot_choisi[0]</code>, <code>mot_choisi[1]</code> et <code>mot_choisi[-1]</code>.</li>
+    <li>Que valent <code>"n" in mot_choisi</code> et <code>"z" in mot_choisi</code> ? Quel est le type de ces résultats ?</li>
+    <li>Essaie <code>mot_actuel[0] = "a"</code>. Note le nom de l'erreur : que faut-il en conclure ?</li>
+    <li>Comment obtenir le même résultat en passant par une liste ? (relis les rappels)</li>
+</ul>
+</div>
+
+<h3>§2. Les lettres autorisées</h3>
+
+<p>Le joueur ne doit pouvoir proposer que des lettres minuscules sans accent. On construit la liste de ces lettres :</p>
+<pre><code class="language-python">liste_caracteres = [chr(i) for i in range(97, 123)]</code></pre>
+
+<div class="encadre">
+<p><b>Questions</b> :</p>
+<ul>
+    <li>Que valent <code>chr(97)</code>, <code>chr(122)</code> et <code>ord("m")</code> ?</li>
+    <li>Que contient <code>liste_caracteres</code> ? Combien a-t-elle d'éléments ? Pourquoi écrit-on 123 et pas 122 ?</li>
+    <li>Cette construction ressemble à celle de la liste <code>valeurs</code> du jeu de bataille : quelle différence ?</li>
+    <li>Que valent <code>"e" in liste_caracteres</code>, <code>"E" in liste_caracteres</code>, <code>"é" in liste_caracteres</code>,
+        <code>"ab" in liste_caracteres</code> et <code>"" in liste_caracteres</code> ?</li>
+    <li>Compare avec <code>"ab" in "abcdefghijklmnopqrstuvwxyz"</code>. Pourquoi est-il plus sûr d'utiliser une liste qu'une chaîne ici ?</li>
+</ul>
+</div>
+
+<!-- =====================================
+     PARTIE 2
+     =====================================-->
+
+<h2>Partie 2 : demander une lettre</h2>
+
+<h3>§1. La fonction <code>demander_lettre</code></h3>
+
+<p>Construire une fonction <code>demander_lettre</code> qui demande une lettre au joueur et la renvoie :</p>
+<pre><code class="language-python">def demander_lettre() -> str:
+    """
+    Demande une lettre au joueur parmi les minuscules de l'alphabet.
+    Si le joueur entre un autre caractere, on lui demande de saisir a
+    nouveau. Si le joueur entre une lettre qu'il a deja jouee, on lui
+    indique et on lui demande de saisir une autre lettre.
+    """</code></pre>
+
+<p>La fonction n'ajoute pas la lettre à <code>lettres_jouees</code> : ce sera le travail de la fonction principale.</p>
+
+<p>Exemple d'affichage attendu (le joueur a déjà joué la lettre <i>a</i>) :</p>
+<pre><code class="language-plaintext">Choisis une lettre : E
+Attention, le caractère doit être une lettre : a
+Attention, tu as déjà joué cette lettre. Choisis une autre lettre : t</code></pre>
+
+<details>
+    <summary>Indice 1 : la saisie</summary>
+    <p>La fonction <code>input</code> affiche une question et renvoie toujours une chaîne de caractères,
+    même si le joueur tape un nombre :</p>
+<pre><code class="language-python">reponse = input("Ton prénom : ")</code></pre>
+</details>
+<details>
+    <summary>Indice 2 : redemander</summary>
+    <p>Tant que la saisie n'est pas correcte, il faut redemander : c'est une boucle <code>while</code>.
+    On ne sait pas à l'avance combien de fois le joueur se trompera, c'est pourquoi une boucle <code>for</code> ne convient pas.</p>
+</details>
+<details>
+    <summary>Indice 3 : la variable <code>lettres_jouees</code></summary>
+    <p>La liste <code>lettres_jouees</code> est définie en dehors de la fonction. Pour indiquer clairement que la fonction
+    utilise cette variable globale, on écrit au début de la fonction :</p>
+<pre><code class="language-python">global lettres_jouees</code></pre>
+</details>
+
+<div class="encadre">
+<p><b>Tests</b> : la fonction utilise <code>input</code>, on ne peut donc pas la tester avec <code>assert</code>.
+Exécute <code>lettres_jouees = ["a", "e"]</code>, puis appelle <code>demander_lettre()</code> et saisis dans l'ordre :</p>
+<ul>
+    <li><code>A</code>, puis <code>é</code>, puis <code>ab</code>, puis rien du tout (touche Entrée), puis <code>e</code>, puis <code>t</code>.</li>
+    <li>La fonction doit refuser les cinq premières saisies, avec le bon message à chaque fois, et renvoyer <code>"t"</code>.</li>
+</ul>
+</div>
+
+<h3>§2. Un bug bien caché</h3>
+
+<p>On propose la version suivante, qui semble fonctionner :</p>
+<pre><code class="language-python">def demander_lettre() -> str:
+    liste_caracteres = [chr(i) for i in range(97, 123)]
+    global lettres_jouees
+    caractere = input('Choisis une lettre : ')
+
+    while caractere not in liste_caracteres:
+        caractere = input('Attention, le caractère doit être une lettre : ')
+
+    while caractere in lettres_jouees:
+        caractere = input('Attention, tu as déjà joué cette lettre. Choisis une autre lettre : ')
+
+    return caractere</code></pre>
+
+<div class="encadre">
+<p><b>Questions</b> :</p>
+<ul>
+    <li>Avec <code>lettres_jouees = ["a"]</code>, appelle cette fonction et saisis <code>a</code> puis <code>7</code>.
+        Que renvoie-t-elle ? Est-ce normal ?</li>
+    <li>Explique le problème : une fois dans la seconde boucle, la première condition est-elle encore vérifiée ?</li>
+    <li>Corrige cette fonction en n'utilisant <b>qu'une seule</b> boucle <code>while</code>. Ta propre fonction
+        du §1 avait-elle ce défaut ?</li>
+</ul>
+</div>
+
+<details>
+    <summary>Indice : une condition composée</summary>
+    <p>Il faut redemander <i>tant que</i> le caractère n'est pas une lettre <b>ou</b> qu'il a déjà été joué.
+    À l'intérieur de la boucle, un <code>if</code> permet de choisir le bon message.</p>
+</details>
+
+<!-- =====================================
+     PARTIE 3
+     =====================================-->
+
+<h2>Partie 3 : révéler les lettres</h2>
+
+<h3>§1. La fonction <code>remplace</code></h3>
+
+<p>Construire une fonction <code>remplace</code> qui place une lettre partout où elle apparaît dans le mot :</p>
+<pre><code class="language-python">def remplace(reference:str, actuel:str, lettre:str) -> str:
+    """
+    Teste si lettre se trouve dans le mot reference. Si c'est le cas, on
+    met a jour actuel qui est le mot en cours de recherche par le joueur
+    et on renvoie actuel. Si ce n'est pas le cas on renvoie None.
+    @param :
+        reference : le mot a trouver
+        actuel : le mot en cours de recherche par le joueur
+        lettre : la lettre proposee par le joueur
+    @return :
+        actuel le mot en cours de recherche mis a jour ou None
+    """</code></pre>
+
+<table>
+    <tr><th>reference</th><th>actuel</th><th>lettre</th><th>valeur renvoyée</th></tr>
+    <tr><td><code>"ananas"</code></td><td><code>"------"</code></td><td><code>"a"</code></td><td><code>"a-a-a-"</code></td></tr>
+    <tr><td><code>"ananas"</code></td><td><code>"a-a-a-"</code></td><td><code>"n"</code></td><td><code>"anana-"</code></td></tr>
+    <tr><td><code>"ananas"</code></td><td><code>"a-a-a-"</code></td><td><code>"z"</code></td><td><code>None</code></td></tr>
+</table>
+
+<details>
+    <summary>Indice 1 : modifier une chaîne</summary>
+    <p>On ne peut pas écrire <code>actuel[i] = lettre</code> (voir partie 1). Transforme <code>actuel</code> en liste
+    avec <code>list</code>, modifie la liste, puis reconstruis une chaîne avec <code>"".join(...)</code>.</p>
+</details>
+<details>
+    <summary>Indice 2 : parcourir le mot</summary>
+    <p>On a besoin de connaître la <b>position</b> de chaque lettre de <code>reference</code> pour savoir où écrire dans <code>actuel</code>.
+    Il faut donc parcourir les indices :</p>
+<pre><code class="language-python">for i in range(len(reference)):
+    ...</code></pre>
+</details>
+
+<p>Teste ta fonction : les instructions suivantes ne doivent rien afficher (pas d'erreur).</p>
+<pre><code class="language-python">assert remplace("ananas", "------", "a") == "a-a-a-"
+assert remplace("ananas", "a-a-a-", "n") == "anana-"
+assert remplace("ananas", "anana-", "s") == "ananas"
+assert remplace("ananas", "a-a-a-", "z") is None
+assert remplace("python", "------", "o") == "----o-"</code></pre>
+
+<div class="encadre">
+<p><b>Questions</b> :</p>
+<ul>
+    <li>Pour tester si une valeur vaut <code>None</code>, on écrit <code>is None</code> plutôt que <code>== None</code>. Les deux fonctionnent-ils ici ?</li>
+    <li>Pourquoi la boucle <code>for c in reference:</code> ne suffirait-elle pas pour écrire cette fonction ?</li>
+    <li>Que renvoie <code>remplace("ananas", "a-a-a-", "a")</code> ? Ce cas pourra-t-il se produire pendant une partie ? Pourquoi ?</li>
+</ul>
+</div>
+
+<!-- =====================================
+     PARTIE 4
+     =====================================-->
+
+<h2>Partie 4 : la boucle de jeu</h2>
+
+<h3>§1. La fonction <code>pendu</code></h3>
+
+<p>Il reste à écrire la fonction principale, qui demande des lettres jusqu'à ce que le mot soit trouvé
+ou que le joueur n'ait plus droit à l'erreur, puis affiche le résultat :</p>
+<pre><code class="language-python">def pendu(reference:str, nb_erreurs:int) -> None:
+    """
+    Tant que le nombre d'erreurs autorisees n'est pas descendu a 0 et que
+    le mot a chercher n'a pas ete trouve, on demande une lettre au joueur
+    et on la rajoute a la liste lettres_jouees. Si la fonction remplace()
+    renvoie None, on decremente nb_erreurs, sinon on met a jour mot_actuel.
+    On affiche mot_actuel pour qu'a chaque tour, le joueur voie ou il en est.
+    @param :
+        reference : le mot a trouver
+        nb_erreurs : le nombre d'erreurs autorisees avant de perdre
+    """</code></pre>
+
+<p>Exemple d'affichage attendu :</p>
+<pre><code class="language-plaintext">============
+JEU DU PENDU
+============
+------
+Choisis une lettre : e
+Raté ! Il te reste 8 erreur(s) possible(s).
+------
+Choisis une lettre : a
+a-a-a-
+Choisis une lettre : n
+anana-
+Choisis une lettre : s
+ananas
+Bravo, tu as trouvé le mot ananas !</code></pre>
+
+<p>En cas de défaite, la fonction affiche par exemple <code>Perdu ! Le mot était ananas.</code></p>
+
+<div class="encadre">
+<p><b>Avant de coder</b>, réponds aux questions suivantes :</p>
+<ul>
+    <li>Quelles sont les deux situations qui arrêtent la partie ? Écris la condition de la boucle <code>while</code>.
+        Faut-il utiliser <code>and</code> ou <code>or</code> ? Pourquoi ?</li>
+    <li>La fonction <code>remplace</code> renvoie soit <code>None</code>, soit une chaîne. Que doit faire la fonction <code>pendu</code> dans chacun des deux cas ?</li>
+    <li>Quelles variables globales la fonction <code>pendu</code> modifie-t-elle ?</li>
+    <li>Une fois la boucle terminée, comment savoir si le joueur a gagné ou perdu ?</li>
+</ul>
+</div>
+
+<details>
+    <summary>Indice 1 : structure de la boucle</summary>
+<pre><code class="language-plaintext">tant qu'il reste des erreurs possibles et que le mot n'est pas trouvé :
+    demander une lettre
+    ajouter la lettre aux lettres jouées
+    chercher la lettre dans le mot avec remplace
+    si la lettre n'est pas dans le mot :
+        une erreur de moins est possible
+    sinon :
+        mettre à jour le mot en cours
+    afficher le mot en cours
+si le mot est trouvé :
+    afficher la victoire
+sinon :
+    afficher la défaite</code></pre>
+</details>
+<details>
+    <summary>Indice 2 : n'appeler <code>remplace</code> qu'une fois</summary>
+    <p>Stocke le résultat de <code>remplace</code> dans une variable, puis teste cette variable :</p>
+<pre><code class="language-python">resultat = remplace(reference, mot_actuel, lettre_choisie)
+if resultat is None:
+    ...</code></pre>
+</details>
+<details>
+    <summary>Indice 3 : le programme principal</summary>
+    <p>Termine ton fichier par le programme principal ci-dessous. La ligne <code>if __name__ == '__main__':</code>
+    signifie « exécuter ce bloc seulement si on lance ce fichier directement » (et non pas s'il est importé dans un autre fichier).
+    Les variables créées dans ce bloc sont des variables globales.</p>
+<pre><code class="language-python">if __name__ == '__main__':
+    nb_erreurs = 9
+    mot_choisi = 'ananas'
+    mot_actuel = '-' * len(mot_choisi)
+    lettres_jouees = []
+    print("============")
+    print("JEU DU PENDU")
+    print("============")
+    print(mot_actuel)
+    pendu(mot_choisi, nb_erreurs)</code></pre>
+</details>
+
+<h3>§2. Vérifications</h3>
+
+<div class="encadre">
+<ul>
+    <li>Joue une partie gagnée et une partie perdue. Les messages sont-ils corrects ?</li>
+    <li>Avec le mot <code>"ananas"</code> et 9 erreurs autorisées, quel est le nombre <b>maximal</b> de lettres qu'un joueur
+        peut proposer pendant une partie ? Vérifie en jouant.</li>
+    <li>Remplace le mot par <code>"Été"</code>. Pourquoi le joueur ne peut-il jamais gagner ? Quelle règle faut-il imposer
+        sur les mots secrets ?</li>
+    <li>La fonction <code>pendu</code> modifie son paramètre <code>nb_erreurs</code>. Après la partie, la variable globale
+        <code>nb_erreurs</code> a-t-elle changé ? Pourquoi ?</li>
+</ul>
+</div>
+
+<!-- =====================================
+     PARTIE 5
+     =====================================-->
+
+<h2>Partie 5 : dessiner le pendu avec turtle</h2>
+
+<h3>§1. Découvrir turtle</h3>
+
+<p>Le module <code>turtle</code> permet de dessiner en déplaçant une « tortue » qui laisse une trace derrière elle.
+On l'importe sous le nom raccourci <code>tu</code> :</p>
+<pre><code class="language-python">import turtle as tu</code></pre>
+
+<div class="rappel">
+<p>Les principales fonctions de turtle</p>
+<ul>
+    <li><code>tu.forward(d)</code> avance de <code>d</code> pixels dans la direction de la tortue ;</li>
+    <li><code>tu.left(a)</code> et <code>tu.right(a)</code> font tourner la tortue de <code>a</code> degrés vers la gauche ou la droite ;</li>
+    <li><code>tu.penup()</code> lève le crayon (la tortue se déplace sans dessiner), <code>tu.pendown()</code> le repose ;</li>
+    <li><code>tu.circle(r)</code> dessine un cercle de rayon <code>r</code> ; le centre se trouve à gauche de la tortue ;</li>
+    <li><code>tu.pencolor("red")</code> change la couleur du crayon, <code>tu.pensize(3)</code> son épaisseur ;</li>
+    <li><code>tu.hideturtle()</code> cache la tortue, <code>tu.speed(0)</code> dessine à la vitesse maximale ;</li>
+    <li><code>tu.reset()</code> efface tout et replace la tortue au centre, tournée vers la droite ;</li>
+    <li><code>tu.exitonclick()</code> garde la fenêtre ouverte jusqu'à un clic de souris.</li>
+</ul>
+</div>
+
+<div class="encadre">
+<p><b>Échauffement</b> :</p>
+<ul>
+    <li>Écris un programme qui dessine un carré de côté 100 à l'aide d'une boucle <code>for</code>.</li>
+    <li>Dessine ensuite un triangle équilatéral de côté 100. De quel angle la tortue doit-elle tourner à chaque sommet ?</li>
+    <li>Dessine deux carrés côte à côte, séparés de 50 pixels, sans trait entre eux.</li>
+</ul>
+</div>
+
+<h3>§2. La fonction <code>dessiner</code></h3>
+
+<p>Voici une fonction qui dessine le pendu par étapes. Le paramètre <code>tour</code>, compris entre 0 et 9, indique
+le nombre d'éléments à dessiner. Copie-la dans un nouveau fichier <code>dessin.py</code> et exécute-le.</p>
+<pre><code class="language-python">import turtle as tu
+
+def dessiner(tour:int) -> None:
+    """
+    Dessine le pendu jusqu'a l'etape tour (de 0 a 9).
+    """
+    bras = 30
+    jambe = 50
+    tronc = 70
+    tete = 40
+
+    tu.hideturtle()
+    tu.title('Jeu du pendu')
+
+    if tour > 0:
+        tu.pencolor('black')
+        tu.pensize(4)
+        # potence partie horizontale
+        tu.forward(100)
+        tu.left(180)
+        tu.forward(50)
+
+    if tour > 1:
+        # potence partie verticale
+        tu.right(90)
+        tu.forward(200)
+
+    if tour > 2:
+        # potence partie oblique et corde
+        tu.left(70)
+        tu.forward(70)
+        tu.left(110)
+        tu.forward(50)
+
+    if tour > 3:
+        tu.pencolor('red')
+        tu.pensize(2)
+        # positionnement au-dessus de la tete
+        tu.penup()
+        tu.right(45)
+        tu.forward(0.7*tete)
+        tu.left(45)
+        tu.pendown()
+        # tete
+        tu.circle(tete / 2)
+
+    if tour > 4:
+        # positionnement a la base de la tete
+        tu.penup()
+        tu.forward(tete / 2)
+        tu.left(90)
+        tu.forward(tete / 2)
+        tu.right(90)
+        tu.pendown()
+        # tronc
+        tu.forward(tronc)
+
+    if tour > 5:
+        # jambe droite
+        tu.right(20)
+        tu.forward(jambe)
+
+    if tour > 6:
+        # positionnement a la base du buste
+        tu.penup()
+        tu.right(180)
+        tu.forward(jambe)
+        tu.pendown()
+        # jambe gauche
+        tu.right(140)
+        tu.forward(jambe)
+
+    if tour > 7:
+        # positionnement a la base des bras
+        tu.penup()
+        tu.left(180)
+        tu.forward(jambe)
+        tu.right(20)
+        tu.forward(tronc - 20)
+        tu.pendown()
+        # bras gauche
+        tu.right(90)
+        tu.forward(bras)
+
+    if tour > 8:
+        # positionnement a la base des bras
+        tu.penup()
+        tu.left(180)
+        tu.forward(bras)
+        tu.pendown()
+        # bras droit
+        tu.forward(bras)
+
+    tu.exitonclick()
+
+dessiner(9)</code></pre>
+
+<div class="encadre">
+<p><b>Questions</b> :</p>
+<ul>
+    <li>Remplace <code>dessiner(9)</code> par <code>dessiner(1)</code>, puis <code>dessiner(2)</code>, etc. Compléte le tableau
+        en indiquant l'élément ajouté à chaque étape :</li>
+</ul>
+<table>
+    <tr><th>tour</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+    <tr><th>élément ajouté</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+<ul>
+    <li>Pourquoi utilise-t-on une suite de <code>if</code> et non des <code>elif</code> ?</li>
+    <li>Dans le bloc <code>if tour > 3</code>, à quoi servent <code>tu.penup()</code> et <code>tu.pendown()</code> ?</li>
+    <li>Le joueur a droit à 9 erreurs. S'il lui reste <code>nb_erreurs</code> erreurs possibles, quelle valeur de <code>tour</code>
+        faut-il donner à <code>dessiner</code> ?</li>
+</ul>
+</div>
+
+<h3>§3. Redessiner à chaque erreur</h3>
+
+<p>Pendant une partie, il faudra appeler <code>dessiner</code> plusieurs fois. Ce n'est pas possible en l'état.</p>
+
+<div class="encadre">
+<ul>
+    <li>Remplace la dernière ligne par <code>dessiner(1)</code> suivi de <code>dessiner(2)</code>. Que se passe-t-il ? Pourquoi
+        le second dessin n'apparaît-il pas ?</li>
+    <li>Retire <code>tu.exitonclick()</code> de la fonction et place-le à la toute fin du programme. Relance :
+        pourquoi le dessin est-il maintenant faux ? Où la tortue se trouve-t-elle au début du second appel ?</li>
+    <li>Ajoute <code>tu.reset()</code> au tout début de la fonction (avant <code>tu.hideturtle()</code>) et vérifie que
+        <code>dessiner(1)</code> puis <code>dessiner(2)</code> fonctionne. Pourquoi <code>tu.reset()</code> doit-il être placé
+        <b>avant</b> <code>tu.hideturtle()</code> ?</li>
+    <li>Le dessin est lent. Ajoute <code>tu.speed(0)</code> juste après <code>tu.reset()</code>.</li>
+</ul>
+</div>
+
+<h3>§4. Assembler le jeu</h3>
+
+<p>Il reste à relier le dessin et le jeu. Copie la fonction <code>dessiner</code> modifiée dans ton fichier du jeu du pendu,
+avec <code>import turtle as tu</code> en tout début de fichier, puis :</p>
+<ul>
+    <li>dans la fonction <code>pendu</code>, redessine le pendu après chaque erreur ;</li>
+    <li>dans le programme principal, appelle <code>dessiner(0)</code> avant la partie pour ouvrir la fenêtre ;</li>
+    <li>termine le programme principal par <code>tu.exitonclick()</code>.</li>
+</ul>
+
+<p><b>Remarque :</b> pendant que le programme attend une lettre dans la console, la fenêtre turtle peut sembler figée.
+C'est normal : clique dans la console pour taper ta lettre.</p>
+
+<details>
+    <summary>Indice : où appeler <code>dessiner</code> ?</summary>
+    <p>Le dessin ne change que lorsque le joueur se trompe, c'est-à-dire juste après <code>nb_erreurs -= 1</code>.
+    Revois la dernière question du §2 pour trouver la valeur à donner à <code>dessiner</code>.</p>
+</details>
+
+<div class="encadre">
+<p><b>Tests</b> :</p>
+<ul>
+    <li>Perds volontairement une partie : le pendu est-il complet exactement au moment où le message de défaite s'affiche ?</li>
+    <li>Gagne une partie après quelques erreurs : le dessin correspond-il au nombre d'erreurs commises ?</li>
+    <li>Tu as gardé <code>dessiner(9)</code> à la fin du fichier <code>dessin.py</code>. Si on écrivait
+        <code>from dessin import dessiner</code> au lieu de copier la fonction, que se passerait-il au lancement du jeu ?
+        Comment le bloc <code>if __name__ == '__main__':</code> règle-t-il ce problème ?</li>
+</ul>
+</div>
+
+<!-- =====================================
+     PARTIE 6
+     =====================================-->
+
+<h2>Partie 6 : pour aller plus loin</h2>
+
+<h3>§1. Améliorations</h3>
+
+<ul>
+    <li>Choisis le mot secret au hasard dans une liste de mots avec la fonction <code>choice</code> du module
+        <code>random</code> (comme dans le jeu de bataille).</li>
+    <li>À chaque tour, affiche les lettres déjà jouées, dans l'ordre alphabétique (fonction <code>sorted</code>).</li>
+    <li>Affiche le mot en cours avec des espaces entre les caractères (<code>"a - a - a -"</code>) pour qu'on compte
+        plus facilement les lettres.</li>
+    <li>Permets au joueur de proposer le mot entier : si c'est le bon, il gagne ; sinon, c'est une erreur.</li>
+    <li>Au lieu de tout effacer et de tout redessiner, on peut dessiner <b>seulement le nouvel élément</b> : remplace
+        chaque <code>if tour > k</code> par <code>if tour == k + 1</code> et supprime <code>tu.reset()</code>.
+        Pourquoi cela fonctionne-t-il, à condition d'appeler <code>dessiner</code> avec 1, 2, 3... dans l'ordre ?</li>
+    <li>Propose un mode « difficile » avec seulement 6 erreurs autorisées. Que faut-il dessiner au début de la partie
+        pour que le pendu soit complet à la 6<sup>e</sup> erreur ?</li>
+</ul>
+
+<h3>§2. Une version entièrement graphique</h3>
+
+<p>Pour l'instant, le joueur tape ses lettres dans la console. Le module <code>turtle</code> permet aussi de poser une
+question dans une petite fenêtre et d'écrire du texte dans le dessin :</p>
+<pre><code class="language-python">lettre = tu.textinput("Jeu du pendu", "Choisis une lettre :")   # renvoie None si on clique sur Annuler
+tu.write("a-a-a-", align="center", font=("Arial", 30, "normal"))</code></pre>
+
+<p>Construis une version du jeu où tout se passe dans la fenêtre turtle : le dessin, le mot en cours, les lettres jouées
+et les messages. Le joueur choisit à la fin s'il veut rejouer.</p>
+
+<details>
+    <summary>Indice 1 : tout redessiner</summary>
+    <p>Écris une fonction <code>afficher()</code> qui efface tout avec <code>tu.reset()</code>, puis redessine le pendu
+    et écrit les textes. On l'appelle après chaque lettre proposée. Pour écrire un texte à un endroit précis, on lève le crayon
+    et on déplace la tortue avec <code>tu.goto(x, y)</code>.</p>
+</details>
+<details>
+    <summary>Indice 2 : un affichage instantané</summary>
+    <p><code>tu.tracer(0)</code>, appelé une fois au début, empêche turtle d'afficher chaque trait. On affiche alors
+    tout le dessin d'un coup avec <code>tu.update()</code> à la fin de <code>afficher()</code>.</p>
+</details>
+
+<p>Voici un exemple de programme possible :</p>
+
+<details>
+<summary>Voir une solution</summary>
+<pre><code class="language-python">import turtle as tu
+from random import choice
+
+# ==========================================
+# CONSTANTES
+# ==========================================
+
+MOTS = ["ananas", "python", "tortue", "variable", "fonction",
+        "boucle", "liste", "clavier", "ordinateur", "programme"]
+ALPHABET = [chr(i) for i in range(97, 123)]
+NB_ERREURS_MAX = 9
+
+# ==========================================
+# VARIABLES DU JEU
+# ==========================================
+
+mot_choisi = ""
+mot_actuel = ""
+lettres_jouees = []
+nb_erreurs = NB_ERREURS_MAX
+message = ""
+
+# ==========================================
+# FONCTIONS DU JEU
+# ==========================================
+
+def nouvelle_partie() -> None:
+    """Choisit un mot au hasard et remet toutes les variables à zéro."""
+    global mot_choisi, mot_actuel, lettres_jouees, nb_erreurs, message
+    mot_choisi = choice(MOTS)
+    mot_actuel = "-" * len(mot_choisi)
+    lettres_jouees = []
+    nb_erreurs = NB_ERREURS_MAX
+    message = "Trouve le mot !"
+
+def remplace(reference: str, actuel: str, lettre: str) -> str:
+    """Renvoie actuel mis à jour avec lettre, ou None si lettre n'est pas dans reference."""
+    if lettre in reference:
+        liste_actuel = list(actuel)
+        for i in range(len(reference)):
+            if reference[i] == lettre:
+                liste_actuel[i] = lettre
+        return "".join(liste_actuel)
+    else:
+        return None
+
+def demander_lettre() -> str:
+    """Demande une lettre dans une boîte de dialogue turtle.
+    Renvoie None si le joueur clique sur Annuler."""
+    texte = tu.textinput("Jeu du pendu", "Choisis une lettre :")
+    while texte is not None and (texte not in ALPHABET or texte in lettres_jouees):
+        if texte not in ALPHABET:
+            invite = "Le caractère doit être une lettre minuscule :"
+        else:
+            invite = "Tu as déjà joué cette lettre. Choisis-en une autre :"
+        texte = tu.textinput("Jeu du pendu", invite)
+    return texte
+
+# ==========================================
+# FONCTIONS GRAPHIQUES
+# ==========================================
+
+def dessiner(tour: int) -> None:
+    """Dessine le pendu jusqu'à l'étape tour (de 0 à 9),
+    à partir de la position actuelle de la tortue."""
+    bras = 30
+    jambe = 50
+    tronc = 70
+    tete = 40
+
+    if tour > 0:
+        tu.pencolor("black")
+        tu.pensize(4)
+        # potence partie horizontale
+        tu.forward(100)
+        tu.left(180)
+        tu.forward(50)
+    if tour > 1:
+        # potence partie verticale
+        tu.right(90)
+        tu.forward(200)
+    if tour > 2:
+        # potence partie oblique et corde
+        tu.left(70)
+        tu.forward(70)
+        tu.left(110)
+        tu.forward(50)
+    if tour > 3:
+        tu.pencolor("red")
+        tu.pensize(2)
+        # positionnement au-dessus de la tête
+        tu.penup()
+        tu.right(45)
+        tu.forward(0.7 * tete)
+        tu.left(45)
+        tu.pendown()
+        # tête
+        tu.circle(tete / 2)
+    if tour > 4:
+        # positionnement à la base de la tête
+        tu.penup()
+        tu.forward(tete / 2)
+        tu.left(90)
+        tu.forward(tete / 2)
+        tu.right(90)
+        tu.pendown()
+        # tronc
+        tu.forward(tronc)
+    if tour > 5:
+        # jambe droite
+        tu.right(20)
+        tu.forward(jambe)
+    if tour > 6:
+        # retour à la base du tronc
+        tu.penup()
+        tu.right(180)
+        tu.forward(jambe)
+        tu.pendown()
+        # jambe gauche
+        tu.right(140)
+        tu.forward(jambe)
+    if tour > 7:
+        # positionnement à la base des bras
+        tu.penup()
+        tu.left(180)
+        tu.forward(jambe)
+        tu.right(20)
+        tu.forward(tronc - 20)
+        tu.pendown()
+        # bras gauche
+        tu.right(90)
+        tu.forward(bras)
+    if tour > 8:
+        # retour au milieu des bras
+        tu.penup()
+        tu.left(180)
+        tu.forward(bras)
+        tu.pendown()
+        # bras droit
+        tu.forward(bras)
+
+def ecrire(texte: str, x: int, y: int, taille: int, couleur: str) -> None:
+    """Écrit un texte centré au point (x, y)."""
+    tu.penup()
+    tu.goto(x, y)
+    tu.pencolor(couleur)
+    tu.write(texte, align="center", font=("Arial", taille, "normal"))
+
+def afficher() -> None:
+    """Efface la fenêtre puis redessine tout : pendu, mot, lettres, message."""
+    tu.reset()
+    tu.hideturtle()
+    # la potence commence en bas à gauche du centre
+    tu.penup()
+    tu.goto(-60, -60)
+    tu.pendown()
+    dessiner(NB_ERREURS_MAX - nb_erreurs)
+    ecrire(" ".join(mot_actuel), 0, -140, 30, "black")
+    ecrire("Lettres jouées : " + " ".join(sorted(lettres_jouees)), 0, -180, 14, "gray")
+    ecrire(message, 0, -225, 16, "darkred")
+    tu.update()
+
+# ==========================================
+# PARTIE
+# ==========================================
+
+def jouer() -> None:
+    """Joue une partie complète."""
+    global mot_actuel, nb_erreurs, message
+    nouvelle_partie()
+    afficher()
+    while nb_erreurs > 0 and mot_actuel != mot_choisi:
+        lettre = demander_lettre()
+        if lettre is None:          # clic sur Annuler
+            break
+        lettres_jouees.append(lettre)
+        resultat = remplace(mot_choisi, mot_actuel, lettre)
+        if resultat is None:
+            nb_erreurs -= 1
+            message = f"Raté ! Il te reste {nb_erreurs} erreur(s) possible(s)."
+        else:
+            mot_actuel = resultat
+            message = "Bien joué !"
+        afficher()
+    if mot_actuel == mot_choisi:
+        message = f"Bravo, tu as trouvé le mot {mot_choisi} !"
+    elif nb_erreurs == 0:
+        message = f"Perdu ! Le mot était {mot_choisi}."
+    else:
+        message = f"Partie abandonnée. Le mot était {mot_choisi}."
+    afficher()
+
+# ==========================================
+# PROGRAMME PRINCIPAL
+# ==========================================
+
+if __name__ == "__main__":
+    tu.setup(600, 600)
+    tu.title("Jeu du pendu")
+    tu.tracer(0)        # dessin instantané, affiché par tu.update()
+    rejouer = True
+    while rejouer:
+        jouer()
+        reponse = tu.textinput("Jeu du pendu", "Rejouer ? (o/n)")
+        rejouer = reponse == "o"
+    tu.bye()</code></pre>
+</details>
+
+<footer>
+    <p>S. Robin - projet de 1ère NSI</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+    if (window.hljs) { hljs.highlightAll(); }
+
+    // Ajoute un bouton de copie dans chaque bloc de code Python
+    function copierTexte(texte) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(texte);
+        }
+        // solution de secours (fichier ouvert en local, navigateur ancien...)
+        return new Promise(function (resolve, reject) {
+            var zone = document.createElement("textarea");
+            zone.value = texte;
+            zone.style.position = "fixed";
+            zone.style.opacity = "0";
+            document.body.appendChild(zone);
+            zone.select();
+            try {
+                document.execCommand("copy") ? resolve() : reject();
+            } catch (e) {
+                reject(e);
+            }
+            document.body.removeChild(zone);
+        });
+    }
+
+    document.querySelectorAll("pre > code.language-python").forEach(function (code) {
+        var pre = code.parentElement;
+        pre.classList.add("copiable");
+        var bouton = document.createElement("button");
+        bouton.className = "bouton-copie";
+        bouton.type = "button";
+        bouton.title = "Copier le code";
+        bouton.textContent = "⧉";
+        bouton.addEventListener("click", function () {
+            copierTexte(code.textContent).then(function () {
+                bouton.textContent = "✓";
+                bouton.title = "Code copié !";
+            }).catch(function () {
+                bouton.textContent = "❌";
+                bouton.title = "Copie impossible";
+            }).finally(function () {
+                setTimeout(function () {
+                    bouton.textContent = "⧉";
+                    bouton.title = "Copier le code";
+                }, 1500);
+            });
+        });
+        pre.appendChild(bouton);
+    });
+</script>
+</body>
+</html>
